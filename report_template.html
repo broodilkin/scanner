@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Report: {{ target }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        h1 { color: #333; }
+        .host { background: white; border-radius: 8px; margin-bottom: 20px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .port-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .port-table th, .port-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .port-table th { background: #007bff; color: white; }
+        .cve { color: red; font-weight: bold; }
+        .ftp-success { color: red; font-weight: bold; background: #ffcccc; }
+        .subdomain { color: #17a2b8; }
+    </style>
+</head>
+<body>
+    <h1>Scan Report for {{ target }}</h1>
+    <p><strong>Date:</strong> {{ date }}</p>
+    
+    {% if subdomains %}
+    <div class="host">
+        <h2>Subdomains Found</h2>
+        <ul>
+        {% for sub in subdomains %}
+            <li class="subdomain">{{ sub.subdomain }} ({{ sub.ip }})</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% for host in hosts %}
+    <div class="host">
+        <h2>IP: {{ host.ip }} <span style="font-size: 14px; color: gray;">(OS: {{ host.os_guess }})</span></h2>
+        <table class="port-table">
+            <thead>
+                <tr><th>Port</th><th>Proto</th><th>Service</th><th>Banner</th><th>CVE</th></tr>
+            </thead>
+            <tbody>
+            {% for p in host.open_ports %}
+                <tr>
+                    <td>{{ p.port }}</td>
+                    <td>{{ p.proto }}</td>
+                    <td>{{ p.service }}</td>
+                    <td>{{ p.banner }}</td>
+                    <td class="cve">{{ p.cve }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

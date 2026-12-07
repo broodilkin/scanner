@@ -1,0 +1,45 @@
+{
+    "target_input": "metsol.ru",
+    "subdomains": [
+        {
+            "subdomain": "www.metsol.ru",
+            "ip": "92.53.96.177"
+        },
+        {
+            "subdomain": "dev.metsol.ru",
+            "ip": "92.53.96.177"
+        }
+    ],
+    "scan_results": [
+        {
+            "ip": "92.53.96.177",
+            "os_guess": "Linux/Unix",
+            "open_ports": [
+                {
+                    "port": 21,
+                    "proto": "TCP",
+                    "banner": "220 ProFTPD Server",
+                    "cve": ""
+                },
+                {
+                    "port": 22,
+                    "proto": "TCP",
+                    "banner": "SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.7+esm6",
+                    "cve": ""
+                },
+                {
+                    "port": 80,
+                    "proto": "TCP",
+                    "banner": "Server: nginx/1.30.7",
+                    "cve": ""
+                },
+                {
+                    "port": 443,
+                    "proto": "TCP",
+                    "banner": "Server: nginx/1.30.7",
+                    "cve": ""
+                }
+            ]
+        }
+    ]
+}

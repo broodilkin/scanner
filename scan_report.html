@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Report: metsol.ru</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        h1 { color: #333; }
+        .host { background: white; border-radius: 8px; margin-bottom: 20px; padding: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .port-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .port-table th, .port-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .port-table th { background: #007bff; color: white; }
+        .cve { color: red; font-weight: bold; }
+        .ftp-success { color: red; font-weight: bold; background: #ffcccc; }
+        .subdomain { color: #17a2b8; }
+    </style>
+</head>
+<body>
+    <h1>Scan Report for metsol.ru</h1>
+    <p><strong>Date:</strong> 2026-12-07 08:36:24</p>
+    
+    
+    <div class="host">
+        <h2>Subdomains Found</h2>
+        <ul>
+        
+            <li class="subdomain">www.metsol.ru (92.53.96.177)</li>
+        
+            <li class="subdomain">dev.metsol.ru (92.53.96.177)</li>
+        
+        </ul>
+    </div>
+    
+
+    
+    <div class="host">
+        <h2>IP: 92.53.96.177 <span style="font-size: 14px; color: gray;">(OS: Linux/Unix)</span></h2>
+        <table class="port-table">
+            <thead>
+                <tr><th>Port</th><th>Proto</th><th>Service</th><th>Banner</th><th>CVE</th></tr>
+            </thead>
+            <tbody>
+            
+                <tr>
+                    <td>21</td>
+                    <td>TCP</td>
+                    <td>ftp</td>
+                    <td>220 ProFTPD Server</td>
+                    <td class="cve"></td>
+                </tr>
+            
+                <tr>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>ssh</td>
+                    <td>SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.7+esm6</td>
+                    <td class="cve"></td>
+                </tr>
+            
+                <tr>
+                    <td>80</td>
+                    <td>TCP</td>
+                    <td>http</td>
+                    <td>Server: nginx/1.30.7</td>
+                    <td class="cve"></td>
+                </tr>
+            
+                <tr>
+                    <td>443</td>
+                    <td>TCP</td>
+                    <td>https</td>
+                    <td>Server: nginx/1.30.7</td>
+                    <td class="cve"></td>
+                </tr>
+            
+            </tbody>
+        </table>
+    </div>
+    
+</body>
+</html>
